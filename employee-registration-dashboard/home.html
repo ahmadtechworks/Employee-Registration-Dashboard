@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Employee Dashboard</h1>
+</header>
+<aside class="sidebar" id="sidebar">
+    <h2>Company</h2>
+
+    <nav>
+        <a href="#statistics">Statistics</a>
+        <a href="#employeeFormSection">Add Employee</a>
+        <a href="#employeeListSection">Employees</a>
+    </nav>
+</aside>
+<main>
+    <section class="statistics" id="statistics">
+        <article class="stat-card">
+            <h3>Total Employees</h3>
+            <p id="totalEmployees">0</p>
+        </article>
+
+        <article class="stat-card">
+            <h3>Average Salary</h3>
+            <p id="averageSalary">0</p>
+        </article>
+
+        <article class="stat-card">
+            <h3>Highest Salary</h3>
+            <p id="highestSalary">0</p>
+        </article>
+
+        <article class="stat-card">
+            <h3>Lowest Salary</h3>
+            <p id="lowestSalary">0</p>
+        </article>
+    </section>
+
+    <section class="form-section" id="employeeFormSection">
+        <h2>Employee Registration</h2>
+
+        <p id="formMessage"></p>
+
+        <form id="employeeForm">
+
+            <input type="hidden" id="employeeId">
+            <div class="form-group">
+                <label for="employeeName">
+                    Employee Name
+                </label>
+
+                <input type="text" id="employeeName" placeholder="Enter employee name">
+            </div>
+
+            <div class="form-group">
+                <label for="employeeEmail">Email</label>
+                <input type="email" id="employeeEmail" placeholder="Enter email">
+            </div>
+
+            <div class="form-group">
+                <label for="employeeDepartment">Department</label>
+
+                <select id="employeeDepartment">
+                    <option value="">Select department</option>
+                    <option value="Development">Development</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="HR">HR</option>
+                    <option value="Accounts">Accounts</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="employeeSalary">Salary</label>
+                <input type="number" id="employeeSalary" placeholder="Enter salary">
+            </div>
+
+            <div class="form-group">
+                <label for="joiningDate">Joining Date</label>
+
+                <input type="date" id="joiningDate">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="submitButton">Add Employee</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="employee-tools">
+
+        <input type="search" id="searchEmployee" placeholder="Search by name, email or department">
+
+            <select id="sortEmployees">
+            <option value="">Sort Employees</option>
+            <option value="name-asc">Name A-Z</option>
+            <option value="name-desc">Name Z-A</option>
+            <option value="salary-low">Salary Low to High</option><option value="salary-high">Salary High to Low</option>
+            <option value="date-old">Joining Date Oldest</option>
+            <option value="date-new">Joining Date Newest</option>
+        </select>
+
+    </section>
+    <section class="sectionTable" id="employeeListSection">
+        <div class="divTable">
+            <table>
+                <thead>
+                  <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Department</th>
+                      <th>Salary</th>
+                      <th>Joining Date</th>
+                      <th>Edit</th>
+                      <th>Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <div class="edit-modal" id="editModal">
+
+        <div class="edit-modal-content">
+            <span class="close-modal" id="closeEditModal">&times;</span>
+            <h2>Edit Employee</h2>
+            <input type="hidden" id="editEmployeeId">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="editEmployeeName">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="editEmployeeEmail">
+            </div>
+            <div class="form-group">
+                <label>Department</label>
+                <select id="editEmployeeDepartment">
+                    <option value="Development">Development</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="HR">HR</option>
+                    <option value="Accounts">Accounts</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Salary</label>
+                <input type="number" id="editEmployeeSalary">
+            </div>
+
+            <div class="form-group">
+                <label>Joining Date</label>
+                <input type="date" id="editJoiningDate">
+            </div>
+
+            <p id="editMessage"></p>
+
+            <button type="button" id="updateEmployeeButton">
+                Update Employee
+            </button>
+
+        </div>
+
+    </div>
+</main>
+<footer>
+    <p>Employee Registration Dashboard</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
